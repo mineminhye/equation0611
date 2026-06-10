@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1024, initial-scale=1.0">
+    <title>형진이네 가족의 탄소다이어트</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        * { box-sizing: border-box; }
+        html, body { font-family:'Noto Sans KR',sans-serif; background:radial-gradient(circle at top right,#f0fdf4,#f8fafc); height:100%; margin:0; overflow:hidden; }
+        .diary-font { font-family:'Nanum Pen Script',cursive; }
+        .screen { display:none; height:calc(100vh - 56px); overflow:hidden; }
+        .screen.active { display:flex; flex-direction:row; }
+        .sp { overflow-y:auto; }
+        .chat-bubble-claude { background:#f0fdf4; border:1px solid #bbf7d0; border-radius:16px 16px 16px 4px; }
+        .chat-bubble-student { background:#eff6ff; border:1px solid #bfdbfe; border-radius:16px 16px 4px 16px; }
+        .step-card { border-left:4px solid #e2e8f0; }
+        .step-card.done { border-left-color:#10b981; }
+        .step-card.active { border-left-color:#8b5cf6; }
+        @media print { .no-print { display:none !important; } }
+
+        /* ===== 글자 크기 2배 오버라이드 ===== */
+        .text-xs   { font-size: 0.875rem !important; line-height: 1.4rem !important; }
+        .text-sm   { font-size: 1.05rem  !important; line-height: 1.6rem !important; }
+        .text-base { font-size: 1.25rem  !important; line-height: 1.85rem !important; }
+        .text-lg   { font-size: 1.45rem  !important; line-height: 2rem !important; }
+        .text-xl   { font-size: 1.65rem  !important; line-height: 2.2rem !important; }
+        .text-2xl  { font-size: 2rem     !important; line-height: 2.6rem !important; }
+        .text-3xl  { font-size: 2.4rem   !important; line-height: 3rem !important; }
+        .text-\[10px\] { font-size: 0.75rem !important; line-height: 1.2rem !important; }
+        .text-\[11px\] { font-size: 0.8rem  !important; line-height: 1.25rem !important; }
+        .text-\[9px\]  { font-size: 0.7rem  !important; }
+        /* 헤더 높이 확보 */
+        header { height: 4rem !important; }
+        .screen { height: calc(100vh - 4rem) !important; }
+        /* 네비 버튼 */
+        #nav-1, #nav-2, #nav-3, #nav-4, #nav-5 { font-size: 0.85rem !important; padding: 0.4rem 0.85rem !important; }
+    </style>
+</head>
+<body>
+
+<!-- 헤더 -->
+<header class="bg-white/90 backdrop-blur-md border-b border-slate-100 h-14 flex items-center justify-between px-6 no-print" style="position:relative;z-index:50">
+    <div class="flex items-center gap-3">
+        <div class="p-1.5 bg-emerald-100 rounded-xl text-emerald-600"><i data-lucide="scale" class="w-5 h-5"></i></div>
+        <div>
+            <h1 class="text-base font-extrabold text-slate-900 leading-tight">형진이네 가족의 탄소다이어트</h1>
+            <p class="text-[10px] text-emerald-600 font-semibold">일차방정식을 활용한 실생활 수리력 모델링</p>
+        </div>
+    </div>
+    <div class="flex items-center gap-1.5">
+        <button onclick="goToStep(1)" id="nav-1" class="px-3 py-1.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs">1. 일기</button>
+        <span class="text-slate-300 text-xs">›</span>
+        <button onclick="goToStep(2)" id="nav-2" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-500 font-bold text-xs">2. 충격</button>
+        <span class="text-slate-300 text-xs">›</span>
+        <button onclick="goToStep(3)" id="nav-3" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-500 font-bold text-xs">3. 대안</button>
+        <span class="text-slate-300 text-xs">›</span>
+        <button onclick="goToStep(4)" id="nav-4" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-500 font-bold text-xs">4. 미션</button>
+        <span class="text-slate-300 text-xs">›</span>
+        <button onclick="goToStep(5)" id="nav-5" class="px-3 py-1.5 rounded-full bg-slate-100 text-slate-500 font-bold text-xs">5. 다이어트</button>
+    </div>
+</header>
+
+<!-- ===== STEP 1: 일기 ===== -->
+<div id="step-1" class="screen active">
+    <div class="w-[52%] h-full sp p-5 flex flex-col gap-3">
+        <div>
+            <span class="px-2.5 py-1 bg-amber-100 text-amber-800 text-[10px] font-bold rounded-full uppercase tracking-wider">Episode 1</span>
+            <h2 class="text-xl font-extrabold text-slate-900 mt-1">형진이네 가족의 대단한 '고탄' 외식</h2>
+            <p class="text-xs text-slate-500">탄수화물이 높은 줄만 알았던 외식의 무시무시한 반전</p>
+        </div>
+        <div class="flex-1 bg-[#fefcf3] border border-amber-200/60 rounded-2xl p-5 shadow-lg relative overflow-hidden">
+            <div class="absolute left-5 top-0 bottom-0 w-[2px] bg-red-200/40"></div>
+            <div class="pl-5 relative z-10">
+                <div class="flex justify-between items-center border-b border-amber-200 pb-2 mb-4">
+                    <span class="diary-font text-slate-600 text-xl">2026년 6월 7일 (일)&nbsp;&nbsp;날씨: 완벽한 외식날</span>
+                    <i data-lucide="sun" class="w-5 h-5 text-amber-400 fill-current shrink-0"></i>
+                </div>
+                <div class="diary-font text-slate-700 text-xl" style="line-height:1.85">
+                    <p class="font-extrabold border-b border-amber-200 pb-2 mb-3">제목: 맛있는 밥상 뒤의 미안한 비밀</p>
+                    <p>주말을 맞아 우리 가족 4명은 아주 즐거운 외식을 했다.</p>
+                    <p class="mt-2">기분 좋으신 아빠가 사주신 <strong class="text-red-600">소고기 8인분(무려 1,200g!)</strong>을 불판 위에서 정신없이 구워 먹었다.</p>
+                    <p class="mt-2">고기를 잔뜩 먹었지만 후식 배는 따로 있으니까, 살얼음이 동동 뜨는 <strong class="text-blue-600">물냉면을 4그릇</strong> 시켜 완벽하게 해치웠다.</p>
+                    <p class="mt-2">기름진 속을 달래려 <strong class="text-amber-700">코카콜라를 4캔</strong> 시원하게 마셨고, 마지막엔 달콤한 <strong class="text-emerald-700">칠레산 아보카도 4개</strong>까지 환상적으로 깎아 먹었다.</p>
+                    <p class="mt-2">정말 행복한 '고탄수화물(고탄)' 저녁 밥상이라 생각했는데...</p>
+                    <p class="mt-2">집에 와서 탄소 발자국을 계산하는 순간, 우리 가족은 그대로 얼어붙고 말았다.</p>
+                    <p class="text-red-500 font-extrabold mt-3">우리가 오늘 지구에 대체 무슨 일을 저지른 걸까...?</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="w-[48%] h-full p-5 flex flex-col gap-4">
+        <div class="bg-white border border-amber-100 rounded-2xl p-5 shadow-sm flex-1 flex flex-col">
+            <h3 class="font-extrabold text-slate-900 text-sm border-b border-amber-100 pb-2 mb-3 flex items-center gap-2">
+                <i data-lucide="utensils" class="w-4 h-4 text-amber-500"></i> 오늘 저녁 형진이네 밥상
+            </h3>
+            <div class="grid grid-cols-2 gap-3 flex-1">
+                <div class="bg-red-50 rounded-2xl p-4 border border-red-100 flex flex-col items-center justify-center text-center">
+                    <div class="text-3xl mb-1">🥩</div>
+                    <div class="font-extrabold text-red-700 text-sm">소고기 8인분</div>
+                    <div class="text-slate-500 text-xs mt-1">1,200g (1인분 150g)</div>
+                    <div class="mt-2 px-2 py-0.5 bg-red-100 text-red-700 text-[10px] font-bold rounded-full">60,000g CO₂e</div>
+                </div>
+                <div class="bg-blue-50 rounded-2xl p-4 border border-blue-100 flex flex-col items-center justify-center text-center">
+                    <div class="text-3xl mb-1">🍜</div>
+                    <div class="font-extrabold text-blue-700 text-sm">물냉면 4그릇</div>
+                    <div class="text-slate-500 text-xs mt-1">후식 배는 따로!</div>
+                    <div class="mt-2 px-2 py-0.5 bg-blue-100 text-blue-700 text-[10px] font-bold rounded-full">9,768g CO₂e</div>
+                </div>
+                <div class="bg-amber-50 rounded-2xl p-4 border border-amber-100 flex flex-col items-center justify-center text-center">
+                    <div class="text-3xl mb-1">🥤</div>
+                    <div class="font-extrabold text-amber-700 text-sm">코카콜라 4캔</div>
+                    <div class="text-slate-500 text-xs mt-1">기름진 속 달래기</div>
+                    <div class="mt-2 px-2 py-0.5 bg-amber-100 text-amber-700 text-[10px] font-bold rounded-full">680g CO₂e</div>
+                </div>
+                <div class="bg-emerald-50 rounded-2xl p-4 border border-emerald-100 flex flex-col items-center justify-center text-center">
+                    <div class="text-3xl mb-1">🥑</div>
+                    <div class="font-extrabold text-emerald-700 text-sm">칠레산 아보카도 4개</div>
+                    <div class="text-slate-500 text-xs mt-1">배 타고 온 디저트</div>
+                    <div class="mt-2 px-2 py-0.5 bg-emerald-100 text-emerald-700 text-[10px] font-bold rounded-full">720g CO₂e</div>
+                </div>
+            </div>
+            <div class="mt-3 bg-red-50 border border-red-100 rounded-xl p-3 text-center">
+                <p class="text-slate-600 text-xs font-bold">"고탄수화물 식단이라 생각했는데..."</p>
+                <p class="text-red-600 font-extrabold text-sm mt-0.5">탄소 발자국을 계산하는 순간 😱</p>
+                <p class="text-red-800 font-black text-lg mt-1">총 71,168g CO₂e 배출!</p>
+            </div>
+        </div>
+        <button onclick="goToStep(2)" class="w-full py-4 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-base rounded-2xl shadow-lg transition-all flex items-center justify-center gap-2">
+            우리 가족이 남긴 탄소 발자국 확인하기 <i data-lucide="arrow-right" class="w-5 h-5"></i>
+        </button>
+    </div>
+</div>
+
+<!-- ===== STEP 2: 충격 ===== -->
+<div id="step-2" class="screen">
+    <div class="w-[60%] h-full sp p-5 flex flex-col gap-4">
+        <div>
+            <span class="px-2.5 py-1 bg-red-100 text-red-800 text-[10px] font-bold rounded-full uppercase tracking-wider">Episode 2</span>
+            <h2 class="text-xl font-extrabold text-slate-900 mt-1">형진이네 가족이 남긴 탄소 발자국의 실체</h2>
+            <p class="text-xs text-slate-500 mt-0.5">정밀 실측 데이터: 총 온실가스 배출량 <strong class="text-red-600">71,168g (약 71.2kg)</strong></p>
+        </div>
+        <div class="grid grid-cols-3 gap-3 flex-1">
+            <div class="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm flex flex-col">
+                <div class="flex items-center gap-2 mb-3"><div class="p-2 bg-blue-50 text-blue-600 rounded-xl"><i data-lucide="car" class="w-5 h-5"></i></div><span class="text-[10px] font-bold text-slate-400">내연기관 승용차</span></div>
+                <h3 class="text-sm font-bold text-slate-900 mb-1">승용차 주행 환산</h3>
+                <p class="text-2xl font-black text-blue-600">508.3 km</p>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed flex-1"><strong class="text-blue-700">부산역 → 서울역</strong> 편도 여정과 맞먹는 탄소량입니다.</p>
+                <div class="mt-3 p-3 bg-blue-50 rounded-xl border border-blue-100 text-xs font-bold text-slate-700 space-y-1">
+                    <div>🔴 부산 (출발)</div><div class="text-blue-400 text-center">│&nbsp;│&nbsp;│</div><div>🟡 대전 (경유)</div><div class="text-blue-400 text-center">│&nbsp;│&nbsp;│</div><div>🟢 서울 (도착)</div>
+                </div>
+            </div>
+            <div class="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm flex flex-col">
+                <div class="flex items-center gap-2 mb-3"><div class="p-2 bg-purple-50 text-purple-600 rounded-xl"><i data-lucide="plane" class="w-5 h-5"></i></div><span class="text-[10px] font-bold text-slate-400">국제선 항공 승객</span></div>
+                <h3 class="text-sm font-bold text-slate-900 mb-1">비행기 이동 환산</h3>
+                <p class="text-2xl font-black text-purple-600">527.2 km</p>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed flex-1"><strong class="text-purple-700">김해공항 → 오사카(KIX)</strong>까지 날아가는 거리와 같습니다.</p>
+                <div class="mt-3 p-3 bg-purple-50 rounded-xl border border-purple-100 space-y-2">
+                    <div class="flex justify-between text-xs font-bold text-slate-700"><span>부산(PUS)</span><span>오사카(KIX)</span></div>
+                    <div class="text-center">✈️</div>
+                    <div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden"><div class="bg-purple-600 h-1.5 rounded-full w-full animate-pulse"></div></div>
+                </div>
+            </div>
+            <div class="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm flex flex-col">
+                <div class="flex items-center gap-2 mb-3"><div class="p-2 bg-emerald-50 text-emerald-600 rounded-xl"><i data-lucide="trees" class="w-5 h-5"></i></div><span class="text-[10px] font-bold text-slate-400">20년생 소나무</span></div>
+                <h3 class="text-sm font-bold text-slate-900 mb-1">소나무 필요량</h3>
+                <p class="text-2xl font-black text-emerald-600">9,617 그루</p>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed flex-1">오늘 탄소를 하루 안에 상쇄하려면 <strong class="text-emerald-700">약 9,600그루</strong>가 동시에 흡수해야 합니다.</p>
+                <div class="mt-3 p-3 bg-emerald-50 rounded-xl border border-emerald-100 flex items-end justify-center gap-1">
+                    <i data-lucide="tree-pine" class="w-7 h-7 text-emerald-700 animate-bounce" style="animation-delay:.1s"></i>
+                    <i data-lucide="tree-pine" class="w-9 h-9 text-emerald-800 animate-bounce" style="animation-delay:.3s"></i>
+                    <i data-lucide="tree-pine" class="w-7 h-7 text-emerald-700 animate-bounce" style="animation-delay:.5s"></i>
+                    <span class="text-[10px] text-emerald-800 font-extrabold">× 9,617</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="w-[40%] h-full p-5 flex flex-col gap-4">
+        <div class="bg-slate-900 text-slate-100 rounded-2xl p-5 shadow-lg flex-1 relative overflow-hidden flex flex-col">
+            <div class="absolute right-0 top-0 translate-x-8 -translate-y-8 opacity-10"><i data-lucide="alert-triangle" class="w-40 h-40"></i></div>
+            <div class="relative z-10 flex-1">
+                <h4 class="text-red-400 font-extrabold text-xs tracking-wider uppercase mb-2">만약 이 식단을 1년(52주) 계속 먹는다면?</h4>
+                <p class="text-2xl font-black mb-3 leading-tight">연간 탄소 배출량<br><span class="text-red-400">3,700,736g</span><br>(약 3.70톤)</p>
+                <p class="text-slate-300 leading-relaxed text-xs">한 가족의 한 끼 외식이 매주 반복되면, 일 년 동안 <strong class="text-red-400">약 3.7톤</strong>의 온실가스가 발생합니다. 이를 모두 흡수하려면 <strong class="text-emerald-400">소나무 약 1,370그루가 1년 내내 쉬지 않고</strong> 탄소를 마셔야 합니다.</p>
+            </div>
+            <div class="relative z-10 mt-4 space-y-2 border-t border-slate-700 pt-4">
+                <div class="text-xs text-slate-400 font-bold mb-2">오늘 배출량 구성</div>
+                <div><div class="flex justify-between text-[10px] text-slate-400 mb-0.5"><span>소고기 (1,200g)</span><span>60,000g · 84.3%</span></div><div class="w-full bg-slate-700 rounded-full h-2"><div class="bg-red-500 h-2 rounded-full" style="width:84.3%"></div></div></div>
+                <div><div class="flex justify-between text-[10px] text-slate-400 mb-0.5"><span>물냉면 4그릇</span><span>9,768g · 13.7%</span></div><div class="w-full bg-slate-700 rounded-full h-2"><div class="bg-blue-400 h-2 rounded-full" style="width:13.7%"></div></div></div>
+                <div><div class="flex justify-between text-[10px] text-slate-400 mb-0.5"><span>아보카도 + 콜라</span><span>1,400g · 2.0%</span></div><div class="w-full bg-slate-700 rounded-full h-2"><div class="bg-emerald-400 h-2 rounded-full" style="width:2%"></div></div></div>
+            </div>
+        </div>
+        <div class="flex gap-3">
+            <button onclick="goToStep(1)" class="flex-1 py-3 bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold rounded-2xl text-sm">← 일기</button>
+            <button onclick="goToStep(3)" class="flex-[2] py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-2xl shadow-lg text-sm flex items-center justify-center gap-1">
+                대체 식단 알아보기 <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ===== STEP 3: 대안 탐색 ===== -->
+<div id="step-3" class="screen">
+    <div class="w-[18%] h-full p-5 flex flex-col gap-3 border-r border-slate-100 bg-slate-50/40">
+        <div>
+            <span class="px-2.5 py-1 bg-emerald-100 text-emerald-800 text-[10px] font-bold rounded-full uppercase tracking-wider">Episode 3</span>
+            <h2 class="text-base font-extrabold text-slate-900 mt-1 leading-snug">밥상 다이어트<br>대안 탐색기</h2>
+            <p class="text-[10px] text-slate-500 mt-1">탭을 선택해 탄소 배출량을 비교하세요.</p>
+        </div>
+        <div class="flex flex-col gap-2 flex-1">
+            <button onclick="switchTab('meat')" id="tab-meat" class="px-3 py-2.5 rounded-xl font-bold flex items-center gap-2 bg-emerald-600 text-white shadow-md text-sm"><i data-lucide="beef" class="w-4 h-4 shrink-0"></i> 육류</button>
+            <button onclick="switchTab('meal')" id="tab-meal" class="px-3 py-2.5 rounded-xl font-bold flex items-center gap-2 bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 text-sm"><i data-lucide="bowl-rice" class="w-4 h-4 shrink-0"></i> 식사</button>
+            <button onclick="switchTab('drinks')" id="tab-drinks" class="px-3 py-2.5 rounded-xl font-bold flex items-center gap-2 bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 text-sm"><i data-lucide="cup-soda" class="w-4 h-4 shrink-0"></i> 음료</button>
+            <button onclick="switchTab('fruits')" id="tab-fruits" class="px-3 py-2.5 rounded-xl font-bold flex items-center gap-2 bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 text-sm"><i data-lucide="citrus" class="w-4 h-4 shrink-0"></i> 과일</button>
+        </div>
+        <div class="flex flex-col gap-2 border-t border-slate-100 pt-3">
+            <button onclick="goToStep(2)" class="py-2 bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold rounded-xl text-xs">← 이전</button>
+            <button onclick="goToStep(4)" class="py-2 bg-purple-600 hover:bg-purple-700 text-white font-extrabold rounded-xl text-xs flex items-center justify-center gap-1">
+                미션 시작 <i data-lucide="pencil-line" class="w-3 h-3"></i>
+            </button>
+        </div>
+    </div>
+    <div id="tab-content" class="flex-1 h-full sp p-5 bg-white"></div>
+</div>
+
+<!-- ===== STEP 4: 미션 (스캐폴딩) ===== -->
+<div id="step-4" class="screen">
+    <!-- 왼쪽: 조건 설정 -->
+    <div class="w-[28%] h-full sp p-5 flex flex-col gap-4 border-r border-slate-100 bg-slate-50/50">
+        <div>
+            <span class="px-2.5 py-1 bg-purple-100 text-purple-800 text-[10px] font-bold rounded-full uppercase tracking-wider">Episode 4 · 미션</span>
+            <h2 class="text-base font-extrabold text-slate-900 mt-1 leading-snug">일차방정식<br>문제 만들기 미션</h2>
+            <p class="text-[11px] text-slate-500 mt-1">우리 팀 항목을 선택하고 선생님이 알려주신 절감 범위를 입력하세요.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-4">
+            <h3 class="text-xs font-extrabold text-slate-900 border-b border-slate-100 pb-2">🎯 우리 팀 담당 항목</h3>
+            <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">다이어트 대상</label>
+                <select id="m-cat" onchange="missionReset()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-400">
+                    <option value="">— 선택하세요 —</option>
+                    <option value="meat">🍖 육류 (소고기 → 다른 고기)</option>
+                    <option value="meal">🍜 식사 (물냉면 → 다른 식사)</option>
+                    <option value="drinks">🥤 음료 (콜라 → 다른 음료)</option>
+                    <option value="fruits">🥑 과일 (아보카도 → 다른 과일)</option>
+                </select>
+            </div>
+            <div id="m-alt-wrap" class="hidden">
+                <label class="block text-xs font-bold text-slate-700 mb-1">대체 식품</label>
+                <select id="m-alt" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-400"></select>
+            </div>
+            <div id="m-range-wrap" class="hidden space-y-2">
+                <label class="block text-xs font-bold text-slate-700">절감 목표 범위 (g CO₂e)</label>
+                <p class="text-[10px] text-slate-500">선생님이 알려주신 범위를 입력하세요.</p>
+                <div class="grid grid-cols-2 gap-2">
+                    <div><span class="text-[10px] text-slate-400">최소</span>
+                    <input type="number" id="m-min" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-purple-400"></div>
+                    <div><span class="text-[10px] text-slate-400">최대</span>
+                    <input type="number" id="m-max" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-purple-400"></div>
+                </div>
+                <button onclick="startMission()" class="w-full py-2.5 bg-purple-600 hover:bg-purple-700 text-white font-extrabold text-sm rounded-xl flex items-center justify-center gap-2">
+                    <i data-lucide="wand2" class="w-4 h-4"></i> 미션 시작!
+                </button>
+            </div>
+        </div>
+        <!-- 데이터 참고 카드 -->
+        <div id="m-data-card" class="hidden bg-white rounded-2xl p-3 shadow-sm border border-purple-100 text-xs space-y-1">
+            <p class="font-extrabold text-purple-700 border-b border-purple-100 pb-1 mb-1">📊 참고 데이터</p>
+            <div id="m-data-content"></div>
+        </div>
+        <div class="flex flex-col gap-2 border-t border-slate-100 pt-3">
+            <button onclick="goToStep(3)" class="py-2 bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold rounded-xl text-xs">← 대안 탐색으로</button>
+            <button onclick="goToStep(5)" class="py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-xl text-xs flex items-center justify-center gap-1">
+                5. 다이어트 계산기 <i data-lucide="arrow-right" class="w-3 h-3"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- 오른쪽: 스캐폴딩 대화 -->
+    <div class="flex-1 h-full sp p-5 bg-white" id="mission-area">
+        <div class="flex items-center justify-center h-full text-slate-400" id="mission-empty">
+            <div class="text-center">
+                <i data-lucide="pencil-line" class="w-12 h-12 mx-auto mb-3 opacity-25"></i>
+                <p class="text-sm font-bold">왼쪽에서 담당 항목, 대체 식품,<br>절감 범위를 입력하고 시작해보세요!</p>
+            </div>
+        </div>
+        <div id="mission-chat" class="hidden space-y-4 pb-6"></div>
+    </div>
+</div>
+
+<!-- ===== STEP 5: 다이어트 계산기 ===== -->
+<div id="step-5" class="screen">
+    <div class="w-[38%] h-full sp p-5 flex flex-col gap-4 border-r border-slate-100 bg-slate-50/50">
+        <div>
+            <span class="px-2.5 py-1 bg-emerald-100 text-emerald-800 text-[10px] font-bold rounded-full uppercase tracking-wider">Episode 5 · 다이어트</span>
+            <h2 class="text-base font-extrabold text-slate-900 mt-1 leading-snug">우리 분단의<br>탄소 다이어트 결과</h2>
+            <p class="text-[11px] text-slate-500 mt-1">각 팀이 만든 방정식의 답(절감량)을 입력하면, 우리 분단이 줄인 탄소를 계산합니다.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-4">
+            <h3 class="text-xs font-extrabold text-slate-900 border-b border-slate-100 pb-2">✏️ 팀별 절감량 입력 (g CO₂e)</h3>
+            <div class="space-y-3">
+                <div>
+                    <label class="flex items-center gap-2 text-xs font-bold text-slate-700 mb-1"><span class="w-5 h-5 bg-red-100 text-red-600 rounded-lg flex items-center justify-center text-[10px]">🥩</span> 육류팀 절감량</label>
+                    <input type="number" id="d-meat" placeholder="0" min="0" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-red-400">
+                </div>
+                <div>
+                    <label class="flex items-center gap-2 text-xs font-bold text-slate-700 mb-1"><span class="w-5 h-5 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center text-[10px]">🍜</span> 식사팀 절감량</label>
+                    <input type="number" id="d-meal" placeholder="0" min="0" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-blue-400">
+                </div>
+                <div>
+                    <label class="flex items-center gap-2 text-xs font-bold text-slate-700 mb-1"><span class="w-5 h-5 bg-amber-100 text-amber-600 rounded-lg flex items-center justify-center text-[10px]">🥤</span> 음료팀 절감량</label>
+                    <input type="number" id="d-drinks" placeholder="0" min="0" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-amber-400">
+                </div>
+                <div>
+                    <label class="flex items-center gap-2 text-xs font-bold text-slate-700 mb-1"><span class="w-5 h-5 bg-emerald-100 text-emerald-600 rounded-lg flex items-center justify-center text-[10px]">🥑</span> 과일팀 절감량</label>
+                    <input type="number" id="d-fruits" placeholder="0" min="0" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                </div>
+            </div>
+            <button onclick="calcDiet()" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm rounded-xl flex items-center justify-center gap-2">
+                <i data-lucide="calculator" class="w-4 h-4"></i> 우리 분단 탄소 절감 계산!
+            </button>
+        </div>
+        <button onclick="goToStep(4)" class="py-2 bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold rounded-xl text-xs">← 미션으로</button>
+    </div>
+    <div class="flex-1 h-full sp p-5 flex flex-col gap-4">
+        <div id="diet-empty" class="flex-1 flex items-center justify-center text-slate-400">
+            <div class="text-center"><i data-lucide="leaf" class="w-14 h-14 mx-auto mb-3 opacity-25"></i><p class="text-sm font-bold">팀별 절감량을 입력하고<br>계산 버튼을 눌러주세요!</p></div>
+        </div>
+        <div id="diet-result" class="hidden flex flex-col gap-4">
+            <div class="bg-emerald-600 text-white rounded-2xl p-5 flex items-center justify-between">
+                <div>
+                    <p class="text-xs font-bold opacity-80 mb-1">🎉 우리 분단이 절감한 총 탄소량</p>
+                    <p class="text-3xl font-black" id="d-total-g">0g</p>
+                    <p class="text-xs opacity-80 mt-1" id="d-total-kg"></p>
+                </div>
+                <div class="text-right text-xs opacity-80 space-y-0.5" id="d-breakdown"></div>
+            </div>
+            <div class="grid grid-cols-3 gap-3">
+                <div class="bg-white border border-blue-100 rounded-2xl p-4 shadow-sm text-center">
+                    <div class="p-2 bg-blue-50 rounded-xl w-fit mx-auto mb-1"><i data-lucide="car" class="w-6 h-6 text-blue-600"></i></div>
+                    <p class="text-xs text-slate-500 font-bold mb-1">승용차 주행 절약</p>
+                    <p class="text-2xl font-black text-blue-600" id="d-car">-</p>
+                    <p class="text-[10px] text-blue-700 font-bold mt-1" id="d-car-sub">-</p>
+                </div>
+                <div class="bg-white border border-purple-100 rounded-2xl p-4 shadow-sm text-center">
+                    <div class="p-2 bg-purple-50 rounded-xl w-fit mx-auto mb-1"><i data-lucide="plane" class="w-6 h-6 text-purple-600"></i></div>
+                    <p class="text-xs text-slate-500 font-bold mb-1">비행기 이동 절약</p>
+                    <p class="text-2xl font-black text-purple-600" id="d-plane">-</p>
+                    <p class="text-[10px] text-purple-700 font-bold mt-1" id="d-plane-sub">-</p>
+                </div>
+                <div class="bg-white border border-emerald-100 rounded-2xl p-4 shadow-sm text-center">
+                    <div class="p-2 bg-emerald-50 rounded-xl w-fit mx-auto mb-1"><i data-lucide="tree-pine" class="w-6 h-6 text-emerald-600"></i></div>
+                    <p class="text-xs text-slate-500 font-bold mb-1">소나무 숲 환산</p>
+                    <p class="text-xl font-black text-emerald-600" id="d-tree">-</p>
+                    <p class="text-[10px] text-emerald-700 font-bold mt-0.5" id="d-tree-field">-</p>
+                    <p class="text-[10px] text-slate-400 mt-0.5" id="d-tree-sub"></p>
+                </div>
+            </div>
+            <div class="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm">
+                <h4 class="text-xs font-extrabold text-slate-800 mb-3">원래 배출량 대비 절감 비율</h4>
+                <div class="space-y-2">
+                    <div><div class="flex justify-between text-[10px] text-slate-500 mb-0.5"><span>🥩 육류 절감</span><span id="d-bar-meat-lbl"></span></div><div class="w-full bg-slate-100 rounded-full h-2.5"><div id="d-bar-meat" class="bg-red-400 h-2.5 rounded-full transition-all duration-700" style="width:0%"></div></div></div>
+                    <div><div class="flex justify-between text-[10px] text-slate-500 mb-0.5"><span>🍜 식사 절감</span><span id="d-bar-meal-lbl"></span></div><div class="w-full bg-slate-100 rounded-full h-2.5"><div id="d-bar-meal" class="bg-blue-400 h-2.5 rounded-full transition-all duration-700" style="width:0%"></div></div></div>
+                    <div><div class="flex justify-between text-[10px] text-slate-500 mb-0.5"><span>🥤 음료 절감</span><span id="d-bar-drinks-lbl"></span></div><div class="w-full bg-slate-100 rounded-full h-2.5"><div id="d-bar-drinks" class="bg-amber-400 h-2.5 rounded-full transition-all duration-700" style="width:0%"></div></div></div>
+                    <div><div class="flex justify-between text-[10px] text-slate-500 mb-0.5"><span>🥑 과일 절감</span><span id="d-bar-fruits-lbl"></span></div><div class="w-full bg-slate-100 rounded-full h-2.5"><div id="d-bar-fruits" class="bg-emerald-400 h-2.5 rounded-full transition-all duration-700" style="width:0%"></div></div></div>
+                </div>
+                <div class="mt-3 p-3 bg-slate-50 rounded-xl flex justify-between items-center">
+                    <span class="text-xs font-bold text-slate-700">전체 절감률</span>
+                    <span class="text-emerald-600 font-black text-lg" id="d-pct">0%</span>
+                </div>
+                <div class="w-full bg-slate-200 rounded-full h-3 mt-1"><div id="d-bar-total" class="bg-emerald-500 h-3 rounded-full transition-all duration-700" style="width:0%"></div></div>
+            </div>
+            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-center">
+                <p class="text-emerald-800 font-bold text-sm" id="d-cheer"></p>
+            </div>
+
+            <!-- 1년 실천 섹션 -->
+            <div class="bg-slate-900 text-white rounded-2xl p-5 space-y-4">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="calendar" class="w-5 h-5 text-yellow-400 shrink-0"></i>
+                    <h4 class="font-extrabold text-base">만약 한 달에 한 번씩, 1년 동안 실천한다면?</h4>
+                </div>
+                <p class="text-xs text-slate-400">위에서 계산한 한 번의 절감량 × 12번 = 1년 총 절감량</p>
+
+                <div class="grid grid-cols-3 gap-3">
+                    <div class="bg-slate-800 rounded-xl p-3 text-center">
+                        <p class="text-[10px] text-slate-400 font-bold mb-1">🌍 1년 총 절감</p>
+                        <p class="text-xl font-black text-yellow-300" id="y-total">-</p>
+                        <p class="text-[10px] text-slate-400 mt-0.5" id="y-total-kg"></p>
+                    </div>
+                    <div class="bg-slate-800 rounded-xl p-3 text-center">
+                        <p class="text-[10px] text-slate-400 font-bold mb-1">🚗 승용차 절약</p>
+                        <p class="text-xl font-black text-blue-300" id="y-car">-</p>
+                        <p class="text-[10px] text-slate-400 mt-0.5" id="y-car-sub"></p>
+                    </div>
+                    <div class="bg-slate-800 rounded-xl p-3 text-center">
+                        <p class="text-[10px] text-slate-400 font-bold mb-1">✈️ 비행기 절약</p>
+                        <p class="text-xl font-black text-purple-300" id="y-plane">-</p>
+                        <p class="text-[10px] text-slate-400 mt-0.5" id="y-plane-sub"></p>
+                    </div>
+                </div>
+
+                <div class="bg-emerald-900 border border-emerald-700 rounded-xl p-4">
+                    <p class="text-[10px] text-emerald-400 font-extrabold uppercase tracking-wider mb-2">🌲 소나무 숲 환산 (1년)</p>
+                    <p class="text-lg font-black text-emerald-300" id="y-tree">-</p>
+                    <p class="text-xs text-emerald-400 mt-1" id="y-tree-field"></p>
+                    <p class="text-xs text-slate-400 mt-1" id="y-tree-sub"></p>
+                </div>
+
+                <div class="bg-yellow-500/20 border border-yellow-500/40 rounded-xl p-3 text-center">
+                    <p class="text-yellow-200 font-extrabold text-sm" id="y-msg"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// ===== 데이터 =====
+const DB = {
+    meat: {
+        label:'육류', emoji:'🥩',
+        origName:'소고기 8인분(1,200g)', origVal:60000,
+        origPerUnit:7500, maxUnits:8, unit:'인분',
+        unitLabel:'인분 (150g)',
+        alts:{
+            pork:  { name:'돼지고기', carbon:1500, perUnit:1500 },
+            duck:  { name:'오리고기', carbon:900,  perUnit:900  }
+        }
+    },
+    meal: {
+        label:'식사', emoji:'🍜',
+        origName:'물냉면 4그릇', origVal:9768,
+        origPerUnit:2442, maxUnits:4, unit:'그릇',
+        unitLabel:'그릇',
+        alts:{
+            bibim_n: { name:'비빔냉면',   carbon:1073, perUnit:1073 },
+            bibim_g: { name:'비빔국수',   carbon:1314, perUnit:1314 },
+            haemul:  { name:'해물칼국수', carbon:361,  perUnit:361  },
+            guksu:   { name:'국수장국',   carbon:1777, perUnit:1777 },
+            doenjang:{ name:'된장찌개+쌀밥', carbon:486, perUnit:486 }
+        }
+    },
+    drinks: {
+        label:'음료', emoji:'🥤',
+        origName:'콜라 4캔', origVal:680,
+        origPerUnit:170, maxUnits:4, unit:'캔',
+        unitLabel:'캔',
+        alts:{
+            maesil:{ name:'매실차',  carbon:92, perUnit:92 },
+            sikhye:{ name:'식혜',    carbon:46, perUnit:46 },
+            water: { name:'생수(물)',carbon:0,  perUnit:0  }
+        }
+    },
+    fruits: {
+        label:'과일', emoji:'🥑',
+        origName:'아보카도 4개', origVal:720,
+        origPerUnit:180, maxUnits:4, unit:'개',
+        unitLabel:'개',
+        alts:{
+            tomato:    { name:'부산 대저 토마토', carbon:78, perUnit:78 },
+            persimmon: { name:'김해 진영 단감',   carbon:24, perUnit:24 },
+            mandarin:  { name:'제주 감귤',        carbon:24, perUnit:24 }
+        }
+    }
+};
+
+// ===== 화면 전환 =====
+function goToStep(n) {
+    for (let i=1;i<=5;i++) {
+        document.getElementById('step-'+i).classList.remove('active');
+        const nav=document.getElementById('nav-'+i);
+        if(nav) nav.className='px-3 py-1.5 rounded-full bg-slate-100 text-slate-500 font-bold text-xs';
+    }
+    document.getElementById('step-'+n).classList.add('active');
+    const nav=document.getElementById('nav-'+n);
+    if(nav) nav.className='px-3 py-1.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs';
+    lucide.createIcons();
+}
+
+// ===== 대안 탐색 탭 =====
+function switchTab(cat) {
+    ['meat','meal','drinks','fruits'].forEach(c=>{
+        const b=document.getElementById('tab-'+c);
+        if(!b)return;
+        b.className = c===cat
+            ? "px-3 py-2.5 rounded-xl font-bold flex items-center gap-2 bg-emerald-600 text-white shadow-md text-sm"
+            : "px-3 py-2.5 rounded-xl font-bold flex items-center gap-2 bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 text-sm";
+    });
+    const box=document.getElementById('tab-content');
+    let html='';
+    if(cat==='meat'){
+        html=`<div class="space-y-4">
+          <div class="flex items-center gap-3 border-b border-slate-100 pb-3">
+            <span class="p-2 bg-red-50 text-red-600 rounded-xl"><i data-lucide="beef" class="w-6 h-6"></i></span>
+            <div><h3 class="text-lg font-black text-slate-900">육류 식단 탄소 성적 비교</h3>
+            <p class="text-xs text-slate-500">Carbon Brief 기준 · 소고기 50g/g · 돼지고기 10g/g · 오리고기 6g/g · 1인분=150g</p></div>
+          </div>
+          <div class="grid grid-cols-3 gap-4">
+            <div class="border-2 border-red-300 bg-red-50 p-5 rounded-2xl">
+              <h4 class="font-bold text-red-800 text-sm">🥩 소고기</h4><p class="text-slate-500 text-xs mt-1">1인분(150g): 7,500g CO₂e</p>
+              <p class="text-2xl font-black text-red-600 mt-2">60,000g <span class="text-xs font-normal text-slate-400">(8인분)</span></p>
+              <div class="w-full bg-red-200 rounded-full h-2 mt-3"><div class="bg-red-500 h-2 rounded-full w-full"></div></div>
+              <span class="inline-block mt-3 px-2 py-0.5 bg-red-200 text-red-800 text-[10px] font-bold rounded-md">기존 메뉴</span>
+            </div>
+            <div class="border border-orange-200 bg-orange-50/20 p-5 rounded-2xl">
+              <h4 class="font-bold text-orange-800 text-sm">🐷 돼지고기</h4><p class="text-slate-500 text-xs mt-1">1인분(150g): 1,500g CO₂e</p>
+              <p class="text-2xl font-black text-orange-600 mt-2">12,000g <span class="text-xs font-normal text-slate-400">(8인분)</span></p>
+              <div class="w-full bg-orange-200 rounded-full h-2 mt-3"><div class="bg-orange-400 h-2 rounded-full" style="width:20%"></div></div>
+              <p class="text-xs text-emerald-700 mt-2 font-bold">인분당 −6,000g · 소고기의 20%</p>
+            </div>
+            <div class="border border-emerald-200 bg-emerald-50/20 p-5 rounded-2xl">
+              <h4 class="font-bold text-emerald-800 text-sm">🦆 오리고기</h4><p class="text-slate-500 text-xs mt-1">1인분(150g): 900g CO₂e</p>
+              <p class="text-2xl font-black text-emerald-600 mt-2">7,200g <span class="text-xs font-normal text-slate-400">(8인분)</span></p>
+              <div class="w-full bg-emerald-200 rounded-full h-2 mt-3"><div class="bg-emerald-500 h-2 rounded-full" style="width:12%"></div></div>
+              <p class="text-xs text-emerald-700 mt-2 font-bold">인분당 −6,600g · 소고기의 12%</p>
+            </div>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4">
+            <p class="text-xs font-bold text-amber-800">📌 소고기 탄소가 높은 이유</p>
+            <p class="text-xs text-slate-600 mt-1">소는 반추동물이라 소화 중 메탄(CO₂의 25배 온난화 효과)을 방출합니다. 돼지·오리는 메탄 배출이 훨씬 적어요.</p>
+          </div>
+        </div>`;
+    } else if(cat==='meal'){
+        html=`<div class="space-y-4">
+          <div class="flex items-center gap-3 border-b border-slate-100 pb-3">
+            <span class="p-2 bg-blue-50 text-blue-600 rounded-xl"><i data-lucide="bowl-rice" class="w-6 h-6"></i></span>
+            <div><h3 class="text-lg font-black text-slate-900">식사 탄소 성적 비교</h3>
+            <p class="text-xs text-slate-500">출처: 농업기술실용화재단 '밥상의 탄소 발자국'</p></div>
+          </div>
+          <div>
+            <p class="text-xs font-extrabold text-slate-600 mb-2">📍 면류</p>
+            <div class="grid grid-cols-5 gap-2">
+              <div class="border-2 border-red-300 bg-red-50 p-3 rounded-2xl"><h5 class="font-bold text-red-800 text-xs">물냉면</h5><p class="text-[10px] text-slate-500 mt-0.5">2,442g</p><div class="w-full bg-red-200 rounded-full h-1 mt-1"><div class="bg-red-500 h-1 rounded-full w-full"></div></div><span class="inline-block mt-1 px-1.5 py-0.5 bg-red-200 text-red-800 text-[9px] font-bold rounded">기존</span></div>
+              <div class="border border-emerald-200 p-3 rounded-2xl"><h5 class="font-bold text-slate-800 text-xs">비빔냉면</h5><p class="text-[10px] text-slate-500 mt-0.5">1,073g</p><div class="w-full bg-slate-200 rounded-full h-1 mt-1"><div class="bg-emerald-500 h-1 rounded-full" style="width:43.9%"></div></div><p class="text-[10px] text-emerald-600 mt-1 font-bold">−1,369g</p></div>
+              <div class="border border-emerald-200 p-3 rounded-2xl"><h5 class="font-bold text-slate-800 text-xs">비빔국수</h5><p class="text-[10px] text-slate-500 mt-0.5">1,314g</p><div class="w-full bg-slate-200 rounded-full h-1 mt-1"><div class="bg-emerald-500 h-1 rounded-full" style="width:53.8%"></div></div><p class="text-[10px] text-emerald-600 mt-1 font-bold">−1,128g</p></div>
+              <div class="border border-teal-200 p-3 rounded-2xl"><h5 class="font-bold text-slate-800 text-xs">해물칼국수</h5><p class="text-[10px] text-slate-500 mt-0.5">361g</p><div class="w-full bg-slate-200 rounded-full h-1 mt-1"><div class="bg-teal-500 h-1 rounded-full" style="width:14.8%"></div></div><p class="text-[10px] text-teal-600 mt-1 font-bold">−2,081g</p></div>
+              <div class="border border-blue-200 p-3 rounded-2xl"><h5 class="font-bold text-slate-800 text-xs">국수장국</h5><p class="text-[10px] text-slate-500 mt-0.5">1,777g</p><div class="w-full bg-slate-200 rounded-full h-1 mt-1"><div class="bg-blue-400 h-1 rounded-full" style="width:72.7%"></div></div><p class="text-[10px] text-blue-600 mt-1 font-bold">−665g</p></div>
+            </div>
+          </div>
+          <div>
+            <p class="text-xs font-extrabold text-slate-600 mb-2">📍 밥 + 찌개 세트 (쌀밥 115g 포함)</p>
+            <div class="grid grid-cols-4 gap-2">
+              <div class="border border-amber-200 bg-amber-50/30 p-3 rounded-2xl"><h5 class="font-bold text-slate-800 text-xs">된장찌개+쌀밥</h5><p class="text-[10px] text-slate-500 mt-0.5">371+115 = 486g</p><div class="w-full bg-slate-200 rounded-full h-1 mt-1"><div class="bg-amber-400 h-1 rounded-full" style="width:19.9%"></div></div><p class="text-[10px] text-emerald-600 mt-1 font-bold">−1,956g</p></div>
+              <div class="border border-amber-200 p-3 rounded-2xl"><h5 class="font-bold text-slate-800 text-xs">호박찌개+쌀밥</h5><p class="text-[10px] text-slate-500 mt-0.5">466+115 = 581g</p><div class="w-full bg-slate-200 rounded-full h-1 mt-1"><div class="bg-amber-400 h-1 rounded-full" style="width:23.8%"></div></div><p class="text-[10px] text-emerald-600 mt-1 font-bold">−1,861g</p></div>
+              <div class="border border-orange-200 p-3 rounded-2xl"><h5 class="font-bold text-slate-800 text-xs">김치찌개+쌀밥</h5><p class="text-[10px] text-slate-500 mt-0.5">487+115 = 602g</p><div class="w-full bg-slate-200 rounded-full h-1 mt-1"><div class="bg-orange-400 h-1 rounded-full" style="width:24.6%"></div></div><p class="text-[10px] text-emerald-600 mt-1 font-bold">−1,840g</p></div>
+              <div class="border border-red-200 p-3 rounded-2xl"><h5 class="font-bold text-slate-800 text-xs">청국장+쌀밥</h5><p class="text-[10px] text-slate-500 mt-0.5">893+115 = 1,008g</p><div class="w-full bg-slate-200 rounded-full h-1 mt-1"><div class="bg-red-400 h-1 rounded-full" style="width:41.3%"></div></div><p class="text-[10px] text-blue-600 mt-1 font-bold">−1,434g</p></div>
+            </div>
+          </div>
+        </div>`;
+    } else if(cat==='drinks'){
+        html=`<div class="space-y-4">
+          <div class="flex items-center gap-3 border-b border-slate-100 pb-3">
+            <span class="p-2 bg-amber-50 text-amber-600 rounded-xl"><i data-lucide="cup-soda" class="w-6 h-6"></i></span>
+            <div><h3 class="text-lg font-black text-slate-900">음료 탄소 성적 비교</h3><p class="text-xs text-slate-500">알루미늄 캔 vs 전통 음료</p></div>
+          </div>
+          <div class="grid grid-cols-4 gap-3">
+            <div class="border-2 border-red-300 bg-red-50 p-4 rounded-2xl"><h4 class="font-bold text-red-800 text-sm">코카콜라 캔</h4><p class="text-xs text-slate-500 mt-1">1캔: 170g</p><div class="w-full bg-red-200 rounded-full h-1.5 mt-2"><div class="bg-red-500 h-1.5 rounded-full w-full"></div></div><span class="inline-block mt-2 px-2 py-0.5 bg-red-200 text-red-800 text-[10px] font-bold rounded-md">기존</span></div>
+            <div class="border border-emerald-200 p-4 rounded-2xl"><h4 class="font-bold text-slate-800 text-sm">매실차</h4><p class="text-xs text-slate-500 mt-1">1잔: 92g</p><div class="w-full bg-slate-200 rounded-full h-1.5 mt-2"><div class="bg-emerald-500 h-1.5 rounded-full" style="width:54%"></div></div><p class="text-xs text-emerald-600 mt-2 font-bold">−78g/캔</p></div>
+            <div class="border border-emerald-200 p-4 rounded-2xl"><h4 class="font-bold text-slate-800 text-sm">식혜·수정과</h4><p class="text-xs text-slate-500 mt-1">1그릇: 46g</p><div class="w-full bg-slate-200 rounded-full h-1.5 mt-2"><div class="bg-emerald-500 h-1.5 rounded-full" style="width:27%"></div></div><p class="text-xs text-emerald-600 mt-2 font-bold">−124g/캔</p></div>
+            <div class="border border-teal-200 bg-teal-50/20 p-4 rounded-2xl"><h4 class="font-bold text-teal-800 text-sm">생수(물)</h4><p class="text-xs text-slate-500 mt-1">1잔: ≈0g</p><div class="w-full bg-slate-200 rounded-full h-1.5 mt-2"><div class="bg-teal-500 h-1.5 rounded-full" style="width:2%"></div></div><p class="text-xs text-teal-600 mt-2 font-bold">−170g 전량 감축!</p></div>
+          </div>
+        </div>`;
+    } else if(cat==='fruits'){
+        html=`<div class="space-y-4">
+          <div class="flex items-center gap-3 border-b border-slate-100 pb-3">
+            <span class="p-2 bg-emerald-50 text-emerald-600 rounded-xl"><i data-lucide="citrus" class="w-6 h-6"></i></span>
+            <div><h3 class="text-lg font-black text-slate-900">과일 탄소 성적 비교</h3><p class="text-xs text-slate-500">수입산 아보카도 vs 우리 지역 과일</p></div>
+          </div>
+          <div class="grid grid-cols-4 gap-3">
+            <div class="border-2 border-red-300 bg-red-50 p-4 rounded-2xl"><h4 class="font-bold text-red-800 text-sm">칠레산 아보카도</h4><p class="text-xs text-slate-500 mt-1">1개: 180g</p><div class="w-full bg-red-200 rounded-full h-1.5 mt-2"><div class="bg-red-500 h-1.5 rounded-full w-full"></div></div><span class="inline-block mt-2 px-2 py-0.5 bg-red-200 text-red-800 text-[10px] font-bold rounded-md">기존</span></div>
+            <div class="border border-emerald-200 p-4 rounded-2xl"><h4 class="font-bold text-slate-800 text-sm">부산 대저 토마토</h4><p class="text-xs text-slate-500 mt-1">1개: 78g</p><div class="w-full bg-slate-200 rounded-full h-1.5 mt-2"><div class="bg-emerald-500 h-1.5 rounded-full" style="width:43%"></div></div><p class="text-xs text-emerald-600 mt-2 font-bold">−102g/개</p></div>
+            <div class="border border-emerald-200 p-4 rounded-2xl"><h4 class="font-bold text-slate-800 text-sm">김해 진영 단감</h4><p class="text-xs text-slate-500 mt-1">1개: 24g</p><div class="w-full bg-slate-200 rounded-full h-1.5 mt-2"><div class="bg-emerald-500 h-1.5 rounded-full" style="width:13%"></div></div><p class="text-xs text-emerald-600 mt-2 font-bold">−156g/개</p></div>
+            <div class="border border-emerald-200 p-4 rounded-2xl"><h4 class="font-bold text-slate-800 text-sm">제주 감귤</h4><p class="text-xs text-slate-500 mt-1">1개: 24g</p><div class="w-full bg-slate-200 rounded-full h-1.5 mt-2"><div class="bg-emerald-500 h-1.5 rounded-full" style="width:13%"></div></div><p class="text-xs text-emerald-600 mt-2 font-bold">−156g/개</p></div>
+          </div>
+        </div>`;
+    }
+    box.innerHTML=html;
+    lucide.createIcons();
+}
+
+
+
+// ===== STEP 4: 미션 JS =====
+let M = {};
+
+function missionReset(){
+    const cat = document.getElementById('m-cat').value;
+    document.getElementById('m-alt-wrap').classList.toggle('hidden', !cat);
+    document.getElementById('m-range-wrap').classList.add('hidden');
+    document.getElementById('m-data-card').classList.add('hidden');
+    document.getElementById('mission-chat').classList.add('hidden');
+    document.getElementById('mission-empty').classList.remove('hidden');
+    document.getElementById('mission-chat').innerHTML = '';
+    M = {};
+    if(!cat) return;
+    const altSel = document.getElementById('m-alt');
+    altSel.innerHTML = '<option value="">— 대체 식품 선택 —</option>';
+    Object.entries(DB[cat].alts).forEach(([k,v]) => {
+        altSel.innerHTML += `<option value="${k}">${v.name}</option>`;
+    });
+    altSel.onchange = () => {
+        const alt = altSel.value;
+        document.getElementById('m-range-wrap').classList.toggle('hidden', !alt);
+        if(!alt) return;
+        const d = DB[cat];
+        const diff = d.origPerUnit - d.alts[alt].perUnit;
+        document.getElementById('m-min').value = diff * 1;
+        document.getElementById('m-max').value = diff * d.maxUnits;
+    };
+}
+
+function startMission(){
+    const cat    = document.getElementById('m-cat').value;
+    const altKey = document.getElementById('m-alt').value;
+    if(!cat || !altKey){ alert('항목과 대체 식품을 선택해주세요!'); return; }
+    const minR = parseInt(document.getElementById('m-min').value) || 0;
+    const maxR = parseInt(document.getElementById('m-max').value) || 0;
+    if(minR >= maxR || minR < 0){ alert('범위를 올바르게 입력해주세요!'); return; }
+
+    const d   = DB[cat];
+    const alt = d.alts[altKey];
+    const diff = d.origPerUnit - alt.perUnit;
+
+    // x가 최대 → 우변(탄소 잔량)이 최소 → 절감량이 가장 크게 보임
+    let xSol = -1, target = 0;
+    for(let x = d.maxUnits; x >= 1; x--){
+        const r = diff * x;
+        if(r >= minR && r <= maxR){ xSol = x; target = r; break; }
+    }
+    if(xSol === -1){ xSol = d.maxUnits; target = diff * xSol; }
+    const rhs = d.origVal - target;
+
+    M = { cat, altKey, d, alt, diff, xSol, target, rhs };
+
+    document.getElementById('m-data-card').classList.remove('hidden');
+    document.getElementById('m-data-content').innerHTML =
+        `<p>• 원래: <strong>${d.origName}</strong> 총 <strong>${d.origVal.toLocaleString()}g</strong></p>
+         <p>• 원래 1${d.unit}당: <strong>${d.origPerUnit.toLocaleString()}g CO₂e</strong></p>
+         <p>• 대체: <strong>${alt.name}</strong> 1${d.unit}당: <strong>${alt.perUnit.toLocaleString()}g CO₂e</strong></p>
+         <p>• 전체 ${d.unit} 수: <strong>${d.maxUnits}${d.unit}</strong></p>`;
+
+    document.getElementById('mission-empty').classList.add('hidden');
+    document.getElementById('mission-chat').classList.remove('hidden');
+    document.getElementById('mission-chat').innerHTML = '';
+
+    addMsg('coach', `
+        안녕, <strong>${d.label}팀</strong>! 🌱 오늘 미션을 함께 시작해볼게요.<br><br>
+        형진이네 가족은 <strong>${d.origName}</strong>을 먹었고,<br>
+        이 중 일부를 <strong>${alt.name}</strong>으로 바꾸려고 해요.<br><br>
+        <div class="bg-slate-100 rounded-xl p-3 text-xs space-y-1 my-2">
+            <p class="font-extrabold text-slate-700 mb-1">📊 우리가 아는 정보</p>
+            <p>• 원래 메뉴 총 탄소: <strong>${d.origVal.toLocaleString()}g CO₂e</strong></p>
+            <p>• 원래 1${d.unit}당 탄소: <strong>${d.origPerUnit.toLocaleString()}g</strong></p>
+            <p>• 대체(${alt.name}) 1${d.unit}당 탄소: <strong>${alt.perUnit.toLocaleString()}g</strong></p>
+            <p>• 전체 ${d.unit} 수: <strong>${d.maxUnits}${d.unit}</strong></p>
+        </div>
+        <div class="bg-emerald-100 border-2 border-emerald-400 rounded-xl p-3 text-center my-2">
+            <p class="text-xs font-extrabold text-emerald-700 mb-1">🎯 선생님이 알려주신 목표값 (우변)</p>
+            <p class="text-xs text-slate-600">${alt.name}으로 일부 바꾼 후 남은 총 탄소 =</p>
+            <p class="text-3xl font-black text-emerald-700">${rhs.toLocaleString()} g</p>
+        </div>
+        <strong class="text-purple-700">이 숫자를 이용해서 일차방정식을 만들고 풀어볼 거예요!</strong>`);
+    addBtn('step1start', '스캐폴딩 시작하기!', 'bg-purple-600', s1_시작);
+}
+
+// ── 스캐폴딩 1: 변하는 것 vs 변하지 않는 것 ──
+function s1_시작(){
+    lockBtn('step1start');
+    const { d, alt } = M;
+    addMsg('coach', `
+        <span class="font-extrabold text-purple-700">📌 Step 1 — 변하는 것 vs 변하지 않는 것</span><br><br>
+        방정식을 세우려면 먼저 이 상황에서 무엇이 <strong class="text-purple-600">고정(상수)</strong>이고,<br>
+        무엇이 <strong class="text-red-500">변하는 값(미지수)</strong>인지 구분해야 해요.<br><br>
+        아래 중 <strong class="text-purple-600">변하지 않는 것(상수)</strong>을 모두 체크하세요.`);
+
+    const choices = [
+        { id:'ch1', label:`원래 ${d.origName}의 총 탄소: ${d.origVal.toLocaleString()}g`, correct: true },
+        { id:'ch2', label:`원래 1${d.unit}당 탄소: ${d.origPerUnit.toLocaleString()}g`, correct: true },
+        { id:'ch3', label:`${alt.name}으로 바꾼 ${d.unit} 수`, correct: false },
+        { id:'ch4', label:`${alt.name} 1${d.unit}당 탄소: ${alt.perUnit.toLocaleString()}g`, correct: true },
+        { id:'ch5', label:`전체 ${d.unit} 수: ${d.maxUnits}${d.unit}`, correct: true },
+    ];
+    M._ch = choices;
+
+    const chat = document.getElementById('mission-chat');
+    const wrap = document.createElement('div');
+    wrap.id = 'ch-wrap';
+    wrap.className = 'bg-white border-2 border-purple-200 rounded-2xl p-4 space-y-2';
+    choices.forEach(c => {
+        wrap.innerHTML += `<label class="flex items-center gap-2 cursor-pointer text-sm p-2 rounded-xl hover:bg-purple-50">
+            <input type="checkbox" id="${c.id}" class="w-4 h-4 accent-purple-600">
+            <span>${c.label}</span></label>`;
+    });
+    const btn = document.createElement('button');
+    btn.textContent = '확인';
+    btn.className = 'mt-2 w-full py-2 bg-purple-600 hover:bg-purple-700 text-white font-extrabold text-sm rounded-xl';
+    btn.onclick = s1_확인;
+    wrap.appendChild(btn);
+    chat.appendChild(wrap);
+    chat.scrollTop = chat.scrollHeight;
+    lucide.createIcons();
+}
+
+function s1_확인(){
+    const ch = M._ch;
+    const wrong = ch.filter(c => !c.correct && document.getElementById(c.id).checked);
+    const missed = ch.filter(c => c.correct && !document.getElementById(c.id).checked);
+    if(wrong.length === 0 && missed.length === 0){
+        document.getElementById('ch-wrap').remove();
+        addMsg('ok', `정확해요! ✅ 상수 4가지를 모두 찾았어요.<br>
+            그리고 <strong>"${M.alt.name}으로 바꾼 ${M.d.unit} 수"</strong>는 모르는 값 → 미지수가 될 거예요!`);
+        setTimeout(s2_x정의, 500);
+    } else {
+        let hint = '';
+        if(wrong.length) hint += `<br>• <span class="text-red-600">"${wrong.map(c=>c.label).join('", "')}"</span> → 이건 변하는 값이에요!`;
+        if(missed.length) hint += `<br>• <span class="text-amber-700">"${missed.map(c=>c.label).join('", "')}"</span> → 이건 상수예요!`;
+        addMsg('hint', `다시 확인해봐요!${hint}`);
+    }
+    lucide.createIcons();
+    document.getElementById('mission-chat').scrollTop = 99999;
+}
+
+// ── 스캐폴딩 2: x 정의 ──
+function s2_x정의(){
+    const { d, alt } = M;
+    addMsg('coach', `
+        <span class="font-extrabold text-purple-700">📌 Step 2 — x를 무엇으로 둘까요?</span><br><br>
+        방정식에서 <strong>우리가 구하고 싶은 값</strong>을 x로 놓아요.<br>
+        이 문제에서 형진이네 가족이 <strong>${alt.name}으로 몇 ${d.unit}</strong>을 바꿨는지 구하고 싶죠?<br><br>
+        아래 문장을 완성해보세요.<br>
+        <span class="text-xs text-slate-500">예) "${d.unit} 수" 처럼 단위가 들어가야 해요.</span>`);
+    addInput('xdef', `x = ${alt.name}으로 바꾼 (          ) 수`, '확인', s2_확인);
+}
+
+function s2_확인(){
+    const val = (document.getElementById('inp-xdef').value || '').trim();
+    if(!val){ alert('입력해주세요!'); return; }
+    const { d, alt } = M;
+    lockInput('xdef', `x = ${alt.name}으로 바꾼 (${val}) 수`);
+    const unitKw = [d.unit, '인분', '그릇', '캔', '개', '수', '량'];
+    if(unitKw.some(k => val.includes(k))){
+        addMsg('ok', `좋아요! x = <strong>${alt.name}으로 바꾼 ${d.unit} 수</strong> ✅<br>
+            <span class="text-xs">그러면 원래 메뉴 그대로인 건? → <strong>(${d.maxUnits} − x) ${d.unit}</strong></span>`);
+        setTimeout(s3_계수, 500);
+    } else {
+        addMsg('hint', `"${d.unit} 수"처럼 단위가 들어가면 완벽해요! 다시 써봐요.`);
+        addInput('xdef', `x = ${alt.name}으로 바꾼 (          ) 수`, '확인', s2_확인);
+    }
+}
+
+// ── 스캐폴딩 3: x의 계수 (1단위 절감량) ──
+function s3_계수(){
+    const { d, alt } = M;
+    addMsg('coach', `
+        <span class="font-extrabold text-purple-700">📌 Step 3 — x의 계수 구하기</span><br><br>
+        x${d.unit}를 ${alt.name}으로 바꾸면, <strong>1${d.unit}마다 탄소가 얼마씩 줄어드나요?</strong><br><br>
+        <div class="bg-slate-100 rounded-xl p-3 text-xs my-2">
+            <p>원래 1${d.unit}: <strong>${d.origPerUnit.toLocaleString()}g</strong></p>
+            <p>${alt.name} 1${d.unit}: <strong>${alt.perUnit.toLocaleString()}g</strong></p>
+            <p class="mt-1 font-bold">→ 1${d.unit} 교체 시 절감 = <span class="text-purple-600">?</span> g</p>
+        </div>
+        <span class="text-xs text-slate-500">숫자만 입력 (단위: g)</span>`);
+    addInput('coeff', `1${M.d.unit}당 절감량 = _____ g`, '확인', s3_확인);
+}
+
+function s3_확인(){
+    const val = parseInt((document.getElementById('inp-coeff').value||'').replace(/[^0-9]/g,''));
+    const { d, alt, diff } = M;
+    if(isNaN(val)||val===0){ alert('숫자를 입력해주세요!'); return; }
+    lockInput('coeff', `1${d.unit}당 절감량 = ${val.toLocaleString()}g`);
+    if(val === diff){
+        addMsg('ok', `정확! ${d.origPerUnit.toLocaleString()} − ${alt.perUnit.toLocaleString()} = <strong>${diff.toLocaleString()}g</strong> ✅<br>
+            x${d.unit} 바꾸면 → 총 <strong>${diff.toLocaleString()}x g</strong> 절감!`);
+        setTimeout(s4_식, 500);
+    } else {
+        addMsg('hint', `다시 계산해봐요! ${d.origPerUnit.toLocaleString()} − ${alt.perUnit.toLocaleString()} = ?`);
+        addInput('coeff', `1${M.d.unit}당 절감량 = _____ g`, '확인', s3_확인);
+    }
+}
+
+// ── 스캐폴딩 4: 방정식 세우기 ──
+function s4_식(){
+    const { d, diff, rhs } = M;
+    addMsg('coach', `
+        <span class="font-extrabold text-purple-700">📌 Step 4 — 일차방정식 세우기</span><br><br>
+        모든 재료가 모였어요! 🎯<br>
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs space-y-1 my-2">
+            <p>• 원래 총 탄소: <strong>${d.origVal.toLocaleString()}g</strong></p>
+            <p>• x${d.unit} 바꿀 때 줄어드는 양: <strong>${diff.toLocaleString()}x g</strong></p>
+            <p>• 남은 총 탄소(우변): <strong class="text-emerald-700">${rhs.toLocaleString()}g</strong></p>
+        </div>
+        <strong>(원래 총 탄소) − (줄어드는 양) = (우변)</strong><br><br>
+        좌변의 두 숫자를 채워 방정식을 완성하세요:<br>
+        <div class="bg-white border-2 border-purple-300 rounded-xl p-3 text-center font-black text-xl my-2">
+            <span class="text-slate-400 text-lg">_____</span> − <span class="text-slate-400 text-lg">_____</span>x = <span class="text-emerald-700">${rhs.toLocaleString()}</span>
+        </div>
+        <span class="text-xs text-slate-500">쉼표로 구분해서 입력: "첫번째, 두번째" (예: ${d.origVal},${diff})</span>`);
+    addInput('lhs', '_____ , _____ 입력', '확인', s4_확인);
+}
+
+function s4_확인(){
+    const raw = (document.getElementById('inp-lhs').value||'').replace(/\s/g,'');
+    const { d, diff, rhs } = M;
+    const parts = raw.split(',').map(s=>parseInt(s.replace(/[^0-9]/g,'')));
+    lockInput('lhs', `${parts[0]?.toLocaleString()||'?'} − ${parts[1]?.toLocaleString()||'?'}x = ${rhs.toLocaleString()}`);
+    const a=parts[0], b=parts[1];
+    if(a===d.origVal && b===diff){
+        addMsg('ok', `완벽해요! 🎉<br>
+            <div class="bg-purple-50 border-2 border-purple-300 rounded-xl p-3 text-center font-black text-xl mt-2">
+                ${d.origVal.toLocaleString()} − ${diff.toLocaleString()}x = ${rhs.toLocaleString()}
+            </div>`);
+        setTimeout(s5_풀기, 600);
+    } else {
+        let h='';
+        if(a!==d.origVal) h+=`• 첫 번째: 원래 총 탄소 <strong>${d.origVal.toLocaleString()}g</strong>이에요.<br>`;
+        if(b!==diff)      h+=`• 두 번째: 1${d.unit}당 절감량 <strong>${diff.toLocaleString()}g</strong>이에요.`;
+        addMsg('hint', `아직 아니에요!<br>${h}`);
+        addInput('lhs', '_____ , _____ 입력', '확인', s4_확인);
+    }
+}
+
+// ── 스캐폴딩 5: x 풀기 ──
+function s5_풀기(){
+    const { d, diff, rhs } = M;
+    addMsg('coach', `
+        <span class="font-extrabold text-purple-700">📌 Step 5 — 방정식 풀기</span><br><br>
+        <div class="bg-slate-100 rounded-xl p-3 text-center font-black text-lg mb-3">
+            ${d.origVal.toLocaleString()} − ${diff.toLocaleString()}x = ${rhs.toLocaleString()}
+        </div>
+
+        노트에 풀이를 쓰고, <strong>x 값</strong>을 입력하세요!`);
+    addInput('xval', 'x = _____', '정답 확인', s5_확인);
+}
+
+function s5_확인(){
+    const val = parseInt((document.getElementById('inp-xval').value||'').replace(/[^0-9]/g,''));
+    const { d, diff, rhs, xSol, target, alt } = M;
+    if(isNaN(val)){ alert('숫자를 입력해주세요!'); return; }
+    lockInput('xval', `x = ${val}`);
+    if(val === xSol){
+        addMsg('ok', `🎊 정답! x = <strong>${xSol}</strong>!`);
+        setTimeout(()=>{
+            addMsg('coach', `
+                <span class="text-emerald-700 font-extrabold text-base">🌍 미션 완료!</span><br><br>
+                <div class="bg-emerald-50 border-2 border-emerald-300 rounded-xl p-4 space-y-3 text-sm mt-2">
+                    <div class="border-b border-emerald-200 pb-2">
+                        <p class="text-[10px] font-extrabold text-emerald-700 uppercase mb-1">우리 팀이 만든 문제</p>
+                        <p class="text-slate-800 leading-relaxed">형진이네 가족은 <strong>${d.origName}</strong> 중 일부를 <strong>${alt.name}</strong>으로 바꾸었더니, 총 탄소 배출량이 <strong>${rhs.toLocaleString()}g</strong>이 되었다. 바꾼 ${d.unit} 수를 x라 할 때, 일차방정식을 세우고 x를 구하시오.</p>
+                    </div>
+                    <div class="border-b border-emerald-200 pb-2">
+                        <p class="text-[10px] font-extrabold text-emerald-700 uppercase mb-1">풀이</p>
+                        <p class="font-mono text-xs text-slate-700 leading-relaxed">
+                            ${d.origVal.toLocaleString()} − ${diff.toLocaleString()}x = ${rhs.toLocaleString()}<br>
+                            −${diff.toLocaleString()}x = ${(rhs-d.origVal).toLocaleString()}<br>
+                            x = <strong class="text-emerald-700">${xSol}</strong>
+                        </p>
+                    </div>
+                    <div>
+                        <p class="text-[10px] font-extrabold text-emerald-700 uppercase mb-1">🌿 절감 효과</p>
+                        <p><strong>${alt.name} ${xSol}${d.unit}</strong> 교체 → <strong class="text-emerald-700 text-base">${target.toLocaleString()}g CO₂e</strong> 절감!</p>
+                        <p class="text-xs text-slate-500 mt-1 font-bold">👉 5번 다이어트 계산기에 <strong>${target.toLocaleString()}</strong>을 입력하세요!</p>
+                    </div>
+                </div>`);
+        }, 400);
+    } else {
+        const check = d.origVal - diff * val;
+        addMsg('hint', `x = ${val}을 대입하면: ${d.origVal.toLocaleString()} − ${diff.toLocaleString()} × ${val} = ${check.toLocaleString()}<br>
+            우변 <strong>${rhs.toLocaleString()}</strong>과 달라요. 다시 풀어봐요!`);
+        addInput('xval', 'x = _____', '정답 확인', s5_확인);
+    }
+    lucide.createIcons();
+    document.getElementById('mission-chat').scrollTop = 99999;
+}
+
+// ── 헬퍼 함수들 ──
+function addMsg(type, html){
+    const chat = document.getElementById('mission-chat');
+    const div  = document.createElement('div');
+    if(type==='coach'){
+        div.innerHTML=`<div class="chat-bubble-claude p-4"><div class="flex items-start gap-2"><span class="text-xl shrink-0">🤖</span><div class="text-sm text-slate-700 leading-relaxed">${html}</div></div></div>`;
+    } else if(type==='ok'){
+        div.innerHTML=`<div class="flex items-start gap-2 px-3 py-2 bg-emerald-50 border border-emerald-200 rounded-xl text-xs font-bold text-emerald-700"><i data-lucide="check-circle" class="w-4 h-4 shrink-0 mt-0.5"></i><span>${html}</span></div>`;
+    } else if(type==='hint'){
+        div.innerHTML=`<div class="flex items-start gap-2 px-3 py-2 bg-amber-50 border border-amber-200 rounded-xl text-xs font-bold text-amber-800"><i data-lucide="lightbulb" class="w-4 h-4 shrink-0 mt-0.5"></i><span>${html}</span></div>`;
+    }
+    chat.appendChild(div); lucide.createIcons(); chat.scrollTop=chat.scrollHeight;
+}
+
+function addInput(id, placeholder, btnLabel, fn){
+    const chat=document.getElementById('mission-chat');
+    const div=document.createElement('div');
+    div.id='ib-'+id;
+    div.innerHTML=`<div class="flex gap-2 items-center">
+        <input id="inp-${id}" type="text" placeholder="${placeholder}"
+            class="flex-1 bg-slate-50 border-2 border-purple-200 rounded-xl px-3 py-2.5 text-sm font-bold focus:outline-none focus:border-purple-400"
+            onkeydown="if(event.key==='Enter') document.getElementById('btn-${id}').click()">
+        <button id="btn-${id}" onclick="${fn.name}()"
+            class="shrink-0 px-4 py-2.5 bg-purple-600 hover:bg-purple-700 text-white font-extrabold text-sm rounded-xl">${btnLabel}</button>
+    </div>`;
+    chat.appendChild(div);
+    setTimeout(()=>{const el=document.getElementById('inp-'+id);if(el)el.focus();},100);
+    chat.scrollTop=chat.scrollHeight;
+}
+
+function lockInput(id, val){
+    const b=document.getElementById('ib-'+id);
+    if(b) b.innerHTML=`<div class="flex justify-end"><div class="chat-bubble-student p-3 max-w-sm text-sm text-slate-700 font-bold">${val}</div></div>`;
+    lucide.createIcons();
+}
+
+function addBtn(id, label, colorClass, fn){
+    const chat=document.getElementById('mission-chat');
+    const div=document.createElement('div');
+    div.id='ib-btn-'+id;
+    div.innerHTML=`<div class="flex justify-center"><button id="btn-${id}" onclick="${fn.name}()"
+        class="px-6 py-3 ${colorClass} hover:opacity-90 text-white font-extrabold text-sm rounded-2xl shadow-md flex items-center gap-2">
+        <i data-lucide="play" class="w-4 h-4"></i>${label}</button></div>`;
+    chat.appendChild(div); lucide.createIcons(); chat.scrollTop=chat.scrollHeight;
+}
+
+function lockBtn(id){
+    const b=document.getElementById('ib-btn-'+id);
+    if(b) b.remove();
+}
+
+function calcDiet(){
+    const meat  =parseFloat(document.getElementById('d-meat').value)||0;
+    const meal  =parseFloat(document.getElementById('d-meal').value)||0;
+    const drinks=parseFloat(document.getElementById('d-drinks').value)||0;
+    const fruits=parseFloat(document.getElementById('d-fruits').value)||0;
+    const total =meat+meal+drinks+fruits;
+    if(total<=0){alert('절감량을 하나 이상 입력해주세요!');return;}
+
+    const carKm   = total / 140;
+    const planeKm  = total / 135;
+    const trees    = total / 7.4;
+
+    const ORIG={meat:60000,meal:9768,drinks:680,fruits:720};
+    const origTotal=Object.values(ORIG).reduce((a,b)=>a+b,0);
+    const pct=Math.min(100,(total/origTotal*100)).toFixed(1);
+
+    // 승용차: 부산 기준 거리 비교
+    // 부산-대전 200km, 부산-서울 450km, 부산-대구 90km, 부산-울산 70km
+    function getCarDesc(km){
+        if(km < 50) return `부산 시내 드라이브 ${km.toFixed(1)}km`;
+        if(km < 80) return `부산→울산 편도 (약 70km) 수준, ${km.toFixed(1)}km`;
+        if(km < 130) return `부산→대구 편도 (약 90km) 수준, ${km.toFixed(1)}km`;
+        if(km < 280) return `부산→대전 편도 (약 200km) 수준, ${km.toFixed(1)}km`;
+        if(km < 500) return `부산→서울 편도 (약 450km) 수준, ${km.toFixed(1)}km`;
+        return `부산→서울 왕복 이상, ${km.toFixed(1)}km`;
+    }
+
+    // 비행기: 부산(김해) 기준 노선 비교
+    // 부산-도쿄 1,160km, 부산-오사카 520km, 부산-상하이 870km, 부산-베이징 1,940km, 부산-제주 300km
+    function getPlaneDesc(km){
+        if(km < 100) return `김해공항 이륙 직후 수준, ${km.toFixed(1)}km`;
+        if(km < 320) return `부산→제주 (약 300km) 수준, ${km.toFixed(1)}km`;
+        if(km < 600) return `부산→오사카 (약 520km) 수준, ${km.toFixed(1)}km`;
+        if(km < 950) return `부산→상하이 (약 870km) 수준, ${km.toFixed(1)}km`;
+        if(km < 1300) return `부산→도쿄 (약 1,160km) 수준, ${km.toFixed(1)}km`;
+        return `부산→베이징 이상 (약 1,940km), ${km.toFixed(1)}km`;
+    }
+
+    // 소나무: 축구장 환산
+    // 표준 축구장 105×68m = 7,140m², 소나무 10m² 간격 → 714그루/축구장
+    const TREES_PER_FIELD = 714;
+    const fields = trees / TREES_PER_FIELD;
+    function getTreeDesc(treeCount, fieldCount){
+        if(fieldCount < 0.1) return `소나무 ${Math.round(treeCount)}그루가 하루 흡수할 양`;
+        if(fieldCount < 1)   return `축구장 약 ${(fieldCount).toFixed(2)}개 크기 소나무 숲이 하루 흡수할 양`;
+        if(fieldCount < 5)   return `축구장 약 ${(fieldCount).toFixed(1)}개 크기 소나무 숲이 하루 흡수할 양`;
+        return `축구장 약 ${Math.round(fieldCount)}개 크기 소나무 숲이 하루 흡수할 양`;
+    }
+
+    document.getElementById('diet-empty').classList.add('hidden');
+    const res=document.getElementById('diet-result');
+    res.classList.remove('hidden');
+
+    document.getElementById('d-total-g').textContent=total.toLocaleString()+'g CO₂e';
+    document.getElementById('d-total-kg').textContent=(total/1000).toFixed(2)+'kg CO₂e 절감!';
+    document.getElementById('d-breakdown').innerHTML=
+        `<p>🥩 ${meat.toLocaleString()}g</p><p>🍜 ${meal.toLocaleString()}g</p><p>🥤 ${drinks.toLocaleString()}g</p><p>🥑 ${fruits.toLocaleString()}g</p>`;
+
+    document.getElementById('d-car').textContent=carKm.toFixed(1)+' km';
+    document.getElementById('d-car-sub').textContent=getCarDesc(carKm);
+    document.getElementById('d-plane').textContent=planeKm.toFixed(1)+' km';
+    document.getElementById('d-plane-sub').textContent=getPlaneDesc(planeKm);
+    document.getElementById('d-tree').textContent=Math.round(trees).toLocaleString()+' 그루';
+    document.getElementById('d-tree-sub').textContent=getTreeDesc(trees, fields);
+    document.getElementById('d-tree-field').textContent='= 축구장 약 '+fields.toFixed(1)+'개 크기 소나무 숲!';
+
+    const setBar=(id,lbl,val,orig)=>{
+        const w=orig>0?Math.min(100,val/orig*100).toFixed(1):0;
+        document.getElementById(id).style.width=w+'%';
+        document.getElementById(lbl).textContent=val>0?val.toLocaleString()+'g ('+w+'%)':'미입력';
+    };
+    setBar('d-bar-meat','d-bar-meat-lbl',meat,ORIG.meat);
+    setBar('d-bar-meal','d-bar-meal-lbl',meal,ORIG.meal);
+    setBar('d-bar-drinks','d-bar-drinks-lbl',drinks,ORIG.drinks);
+    setBar('d-bar-fruits','d-bar-fruits-lbl',fruits,ORIG.fruits);
+    document.getElementById('d-pct').textContent=pct+'%';
+    document.getElementById('d-bar-total').style.width=pct+'%';
+
+    let msg='';
+    if(pct>=80) msg='🌍 완벽한 탄소 다이어트! 지구가 감사하고 있어요!';
+    else if(pct>=50) msg='🌱 대단해요! 절반 이상을 절감했어요. 형진이네도 감동받을 거예요!';
+    else if(pct>=20) msg='🌿 좋은 시작이에요! 작은 습관의 변화가 지구를 구합니다.';
+    else msg='💚 첫 걸음을 뗐어요! 더 많은 항목도 도전해볼까요?';
+    document.getElementById('d-cheer').textContent=msg;
+
+    // ── 1년(12회) 실천 계산 ──
+    const yTotal   = total * 12;
+    const yCarKm   = yTotal / 140;
+    const yPlaneKm = yTotal / 135;
+    const yTrees   = yTotal / 7.4;
+    const yFields  = yTrees / 714;
+
+    document.getElementById('y-total').textContent    = yTotal.toLocaleString() + 'g';
+    document.getElementById('y-total-kg').textContent = (yTotal/1000).toFixed(1) + 'kg CO₂e';
+
+    document.getElementById('y-car').textContent   = yCarKm.toFixed(0) + ' km';
+    document.getElementById('y-car-sub').textContent = getCarDesc(yCarKm);
+
+    document.getElementById('y-plane').textContent     = yPlaneKm.toFixed(0) + ' km';
+    document.getElementById('y-plane-sub').textContent = getPlaneDesc(yPlaneKm);
+
+    document.getElementById('y-tree').textContent      = Math.round(yTrees).toLocaleString() + ' 그루가 하루 흡수할 양';
+    document.getElementById('y-tree-field').textContent = '= 축구장 약 ' + yFields.toFixed(1) + '개 크기 소나무 숲!';
+    document.getElementById('y-tree-sub').textContent   = getTreeDesc(yTrees, yFields);
+
+    // 1년 응원 메시지
+    let yMsg = '';
+    if(yCarKm >= 450)      yMsg = '🚗 1년이면 부산→서울을 ' + Math.round(yCarKm/450) + '번 왕복할 탄소를 아낄 수 있어요!';
+    else if(yCarKm >= 200) yMsg = '✈️ 1년이면 부산→오사카 ' + Math.round(yPlaneKm/520) + '번 날아갈 탄소를 아낄 수 있어요!';
+    else                   yMsg = '🌲 작은 실천이 모여 축구장 ' + yFields.toFixed(1) + '개 소나무 숲을 지킬 수 있어요!';
+    document.getElementById('y-msg').textContent = yMsg;
+
+    lucide.createIcons();
+}
+
+window.onload=function(){
+    lucide.createIcons();
+    switchTab('meat');
+};
+</script>
+</body>
+</html>
